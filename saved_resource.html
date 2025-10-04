@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!-- saved from url=(0012)about:srcdoc -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdZap - Client Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin: 0 0 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .availability {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+        .slot-selection {
+            margin-bottom: 30px;
+        }
+        .slot-option {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 15px 25px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        .slot-option:hover, .slot-option.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .pricing {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #28a745;
+        }
+        .ad-designer {
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 500px;
+            background: #f8f9fa;
+            position: relative;
+            text-align: left;
+        }
+        .ad-designer h3 {
+            margin-top: 0;
+            color: #666;
+            text-align: center;
+        }
+        .editor-section {
+            margin-bottom: 20px;
+        }
+        .editor-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .editor-section input, .editor-section select, .editor-section textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .ad-preview {
+            background: white;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            min-height: 250px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        .ad-preview h2 {
+            margin: 0 0 10px;
+            font-size: 1.8em;
+        }
+        .ad-preview p {
+            margin: 10px 0 0;
+            font-size: 1em;
+            line-height: 1.4;
+        }
+        #imageContainer {
+            margin: 10px 0;
+        }
+        .ad-preview img.main-img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px auto;
+        }
+        .ad-preview img.qr-img {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 80px;
+            height: 80px;
+            border: 1px solid #ccc;
+        }
+        .drag-drop {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .publish-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .publish-btn:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body style="margin: 0px;">
+    <div class="container">
+        <h1>AdZap</h1>
+        <div class="availability">This location has 60 slots available</div>
+        
+        <div class="slot-selection">
+            <h3>Choose Number of Slots</h3>
+            <div class="slot-option selected" onclick="selectSlots(1)">1 Slot</div>
+            <div class="slot-option" onclick="selectSlots(2)">2 Slots</div>
+            <div class="slot-option" onclick="selectSlots(3)">3 Slots</div>
+        </div>
+        
+        <div class="pricing" id="pricing">$25</div>
+        
+        <div class="ad-designer">
+            <h3>Design Your Ad</h3>
+            <div class="drag-drop">Customize your ad below and see the live preview.</div>
+            
+            <div class="editor-section">
+                <label for="headline">Headline:</label>
+                <input type="text" id="headline" placeholder="Enter your headline" value="Your Ad Headline">
+            </div>
+            
+            <div class="editor-section">
+                <label for="body">Body Text:</label>
+                <textarea id="body" placeholder="Enter your body text" rows="3">Your ad body text here. Make it compelling!</textarea>
+            </div>
+            
+            <div class="editor-section">
+                <label for="bgColor">Background Color:</label>
+                <input type="color" id="bgColor" value="#ffffff">
+            </div>
+            
+            <div class="editor-section">
+                <label for="imageUpload">Add Image:</label>
+                <input type="file" id="imageUpload" accept="image/*">
+                <small>Upload an image for your ad (optional)</small>
+            </div>
+            
+            <div class="editor-section">
+                <label for="qrUpload">Add Custom QR Code:</label>
+                <input type="file" id="qrUpload" accept="image/*">
+                <small>Upload a custom QR code image (optional)</small>
+            </div>
+            
+            <div class="ad-preview" id="adPreview" style="background-color: rgb(255, 255, 255);">
+                <h2 id="previewHeadline">Your Ad Headline</h2>
+                <div id="imageContainer"></div>
+                <p id="previewBody">Your ad body text here. Make it compelling!</p>
+            </div>
+        </div>
+        
+        <button class="publish-btn" onclick="publishAd()">Publish &amp; Pay</button>
+    </div>
+
+    <script>
+        let selectedSlots = 1;
+        
+        function selectSlots(slots) {
+            selectedSlots = slots;
+            const options = document.querySelectorAll('.slot-option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.target.classList.add('selected');
+            
+            const pricePerSlot = 25;
+            document.getElementById('pricing').textContent = `$${pricePerSlot * slots}`;
+        }
+        
+        // Ad Editor Functionality
+        document.getElementById('headline').addEventListener('input', updatePreview);
+        document.getElementById('body').addEventListener('input', updatePreview);
+        document.getElementById('bgColor').addEventListener('input', updatePreview);
+        document.getElementById('imageUpload').addEventListener('change', updatePreview);
+        document.getElementById('qrUpload').addEventListener('change', updatePreview);
+        
+        function updatePreview() {
+            const headline = document.getElementById('headline').value || 'Your Ad Headline';
+            const body = document.getElementById('body').value || 'Your ad body text here. Make it compelling!';
+            const bgColor = document.getElementById('bgColor').value;
+            const imageFile = document.getElementById('imageUpload').files[0];
+            const qrFile = document.getElementById('qrUpload').files[0];
+            
+            document.getElementById('previewHeadline').textContent = headline;
+            document.getElementById('previewBody').textContent = body;
+            document.getElementById('adPreview').style.backgroundColor = bgColor;
+            
+            // Handle main image preview
+            const imageContainer = document.getElementById('imageContainer');
+            let existingMainImg = imageContainer.querySelector('img');
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (existingMainImg) {
+                        existingMainImg.src = e.target.result;
+                    } else {
+                        const img = document.createElement('img');
+                        img.className = 'main-img';
+                        img.src = e.target.result;
+                        imageContainer.appendChild(img);
+                    }
+                };
+                reader.readAsDataURL(imageFile);
+            } else if (existingMainImg) {
+                existingMainImg.remove();
+            }
+            
+            // Handle QR code preview
+            let existingQR = document.getElementById('previewQR');
+            if (qrFile) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (existingQR) {
+                        existingQR.src = e.target.result;
+                    } else {
+                        const qrImg = document.createElement('img');
+                        qrImg.id = 'previewQR';
+                        qrImg.className = 'qr-img';
+                        qrImg.src = e.target.result;
+                        document.getElementById('adPreview').appendChild(qrImg);
+                    }
+                };
+                reader.readAsDataURL(qrFile);
+            } else if (existingQR) {
+                existingQR.remove();
+            }
+        }
+        
+        // Initial preview update
+        updatePreview();
+        
+        function publishAd() {
+            const pricePerSlot = 25;
+            alert(`Publishing ${selectedSlots} slot(s) for $${pricePerSlot * selectedSlots}. Ad design finalized!`);
+        }
+    </script>
+
+
+</body></html>
